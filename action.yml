@@ -1,7 +1,6 @@
 name: Create an SSH Session to an EC2 instance via SSM
-description:
-  Establishes an SSH connection to EC2 via SSM using AWS SDK without having to
-  setup SSH keys
+description: Establishes an SSH connection to EC2 via SSM using EC2 Instance Connect
+  ephemeral SSH keys
 author: Bond
 
 branding:
@@ -15,13 +14,18 @@ inputs:
   remote-user:
     description: 'Remote user for SSH (e.g., ubuntu, ec2-user).'
     required: true
+  ssh-port:
+    description: 'SSH port on the remote EC2 instance.'
+    required: false
+    default: '22'
   aws-region:
-    description:
-      'AWS Region of the EC2 instance and SSM. Defaults to the same region your
+    description: 'AWS Region of the EC2 instance and SSM. Defaults to the same region your
       AWS Authentication tokens are in'
     required: false
+outputs:
+  private-key-path:
+    description: 'The path to the private key for the SSH connection.'
 
 runs:
-  using: node20
+  using: node24
   main: dist/index.js
-  post: dist/cleanup/index.js
